@@ -36,6 +36,8 @@ const maze = new Maze(document.getElementById('maze'), 20, 50);
 
 const snake = new Snake(maze, speed, size);
 
+console.log(maze + '', snake + '');
+
 formSettings.elements['btn-default-colors'].addEventListener('click', () => {
     for (const element of formSettings.elements['settings-advanced'].querySelectorAll('input[type="text"]')) {
         element.value = element.defaultValue;
@@ -51,6 +53,17 @@ formGameOver.elements['btn-play-again'].addEventListener('click', () => {
 });
 document.getElementById('btn-restart').addEventListener('click', () => {
     restart(snake, maze);
+});
+document.getElementById('btn-pause').addEventListener('click', () => {
+    pause(snake);
+});
+document.getElementById('btn-resume').addEventListener('click', () => {
+    resume(snake);
+});
+document.addEventListener('keydown', (event) => {
+    if (event.code !== 'Space' || event.repeat) return;
+    
+    snake.isMoving() ? pause(snake) : resume(snake);
 });
 
 document.getElementById('maze').addEventListener('snake-death', (event) => {
@@ -159,6 +172,18 @@ function playAgain(snake, maze) {
 function restart(snake, maze) {
     snake.stop();
     playAgain(snake, maze);
+}
+
+function pause(snake) {
+    snake.stop();
+    document.getElementById('btn-pause').hidden = true;
+    document.getElementById('btn-resume').hidden = false;
+}
+
+function resume(snake) {
+    snake.go();
+    document.getElementById('btn-pause').hidden = false;
+    document.getElementById('btn-resume').hidden = true;
 }
 
 async function getScoreTable() {

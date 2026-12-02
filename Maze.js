@@ -1,4 +1,5 @@
 import Food from './Food.js';
+import Snake from './Snake.js';
 
 export default class Maze {
     mazeArr = [];
@@ -33,6 +34,8 @@ export default class Maze {
     }
 
     placeSnake(snake) {
+        if (!(snake instanceof Snake)) throw new TypeError('Expected Snake type but ' + (typeof snake) + ' given.');
+        
         for (const snakePartElement of this.#mazeContainer.querySelectorAll('.snake')) {
             snakePartElement.remove();
         }
@@ -112,4 +115,6 @@ export default class Maze {
 
         return Math.floor(Math.random() * (end - start + 1)) + start;
     }
+    
+    [Symbol.toStringTag] = 'Maze';
 }

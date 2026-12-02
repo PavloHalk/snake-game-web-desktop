@@ -48,10 +48,12 @@ export default class Snake {
     
     stop() {
         clearInterval(this.#interval);
+        this.#interval = 0;
         document.removeEventListener('keydown', this.#boundKeydown);
-
-        this.#vectorRow = 0;
-        this.#vectorCol = 1;
+    }
+    
+    isMoving() {
+        return Boolean(this.#interval);
     }
     
     setSpeed(speed) {
@@ -67,6 +69,8 @@ export default class Snake {
     rebuild(size = 1) {
         this.#body = [];
         this.#score = 0;
+        this.#vectorRow = 0;
+        this.#vectorCol = 1;
         this.#build(size);
     }
     
@@ -184,4 +188,6 @@ export default class Snake {
         });
         this.#body[0].el.dispatchEvent(event);
     }
+    
+    [Symbol.toStringTag] = 'Snake';
 }

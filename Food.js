@@ -32,4 +32,6 @@ export default class Food {
         
         return false;
     }
+    
+    [Symbol.toStringTag] = 'Food';
 }
