@@ -33,10 +33,7 @@ window.addEventListener('resize', () => {
 initColorIndicators();
 
 const maze = new Maze(document.getElementById('maze'), 20, 50);
-
 const snake = new Snake(maze, speed, size);
-
-console.log(maze + '', snake + '');
 
 formSettings.elements['btn-default-colors'].addEventListener('click', () => {
     for (const element of formSettings.elements['settings-advanced'].querySelectorAll('input[type="text"]')) {

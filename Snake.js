@@ -75,8 +75,7 @@ export default class Snake {
     }
     
     #build(size = 1) {
-        //@todo: Place snake at row center regardless to size. Currently only head is at the center. Body is at the left.
-        const maxSize = Math.floor(this.#maze.getColsCount() / 2);
+        const maxSize = Math.floor(this.#maze.getColsCount() - 1);
         if (maxSize < size) {
             size = maxSize;
         }
@@ -88,9 +87,11 @@ export default class Snake {
             this.#body.push({
                 el: el,
                 row: Math.floor(this.#maze.getRowsCount() / 2) - 1,
-                col: Math.floor(this.#maze.getColsCount() / 2) - i
+                col: Math.floor(this.#maze.getColsCount() / 2) + Math.floor(size / 2) - 1 - i
             });
         }
+
+        queueMicrotask(() => this.#emit('snake-grow'));
     }
     
     #eat(row, col) {
