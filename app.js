@@ -89,7 +89,7 @@ document.getElementById('maze').addEventListener('snake-grow', (event) => {
     updateIndicators(speed, score, hiScore, size);
 });
 
-updateInitialValues();
+updateInitialValues(); //@todo: Do we need it here? We update currently as soon as snake constructed.
 
 function updateInitialValues () {
     (async () => {
@@ -167,17 +167,22 @@ function playAgain(snake, maze) {
 }
 
 function restart(snake, maze) {
+    document.body.classList.remove('paused');
+    document.getElementById('btn-pause').hidden = false;
+    document.getElementById('btn-resume').hidden = true;
     snake.stop();
     playAgain(snake, maze);
 }
 
 function pause(snake) {
     snake.stop();
+    document.body.classList.add('paused');
     document.getElementById('btn-pause').hidden = true;
     document.getElementById('btn-resume').hidden = false;
 }
 
 function resume(snake) {
+    document.body.classList.remove('paused');
     snake.go();
     document.getElementById('btn-pause').hidden = false;
     document.getElementById('btn-resume').hidden = true;

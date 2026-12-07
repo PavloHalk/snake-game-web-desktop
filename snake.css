@@ -13,6 +13,9 @@ body {
     padding: 5px;
     font-family: monospace;
 }
+body.paused {
+    background-color: #ddd;
+}
 fieldset {
     margin-bottom: 10px;
     padding: 5px 10px;
@@ -49,6 +52,21 @@ input[type="button"] {
     margin-bottom: 10px;
     border: 2px solid black;
     border-radius: 3px;
+    position: relative;
+}
+body #maze-pause-overlay {
+    display: none;
+}
+body.paused #maze-pause-overlay {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: black;
+    opacity: 0.6;
+    z-index: 10000;
 }
 .row {
     display: flex;
